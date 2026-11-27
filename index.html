@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
+  
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -188,7 +188,7 @@ footer {
 </style>
 </head>
 
-<body>
+<>
 
 <header>
     <h1>🎸 Selling Pixels</h1>
@@ -1076,5 +1076,38 @@ draw();
 
 </script>
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBwfz4mUbk_VsTG9o7mxj28zPwjQEa8wIk",
+    authDomain: "sellingpixelsforanguitar.firebaseapp.com",
+    projectId: "sellingpixelsforanguitar",
+    storageBucket: "sellingpixelsforanguitar.firebasestorage.app",
+    messagingSenderId: "800042046637",
+    appId: "1:800042046637:web:f5a927ffa2e803aa8aa224",
+    measurementId: "G-7HKEW8SZ07"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+signInAnonymously(auth)
+    .then((result) => {
+        console.log("Firebase connected!");
+        console.log("Visitor authenticated:", result.user.uid);
+    })
+    .catch((error) => {
+        console.error("Authentication error:", error);
+    });
+
+</script>
+  
 </body>
 </html>
+ 
